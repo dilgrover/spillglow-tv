@@ -68,7 +68,7 @@
           <tr><td>Real-time</td><td>Up to 50</td><td>Philips Hue (entertainment areas), WLED</td></tr>
           <tr><td>Fast</td><td>Up to 20</td><td>LIFX, Nanoleaf</td></tr>
           <tr><td>Smooth</td><td>Up to 10</td><td>WiZ, Govee, Yeelight</td></tr>
-          <tr><td>Ambient</td><td>About 2</td><td>Home Assistant</td></tr>
+          <tr><td>Ambient</td><td>Up to 5</td><td>Home Assistant</td></tr>
         </tbody>
       </table>
     </div>
@@ -129,7 +129,7 @@
     <p>With <strong>Start with TV</strong> on, sync comes back when the TV wakes from standby or restarts. When the TV goes into standby, Spillglow first puts your lights back.</p>
     <p>Android asks "Start now" again each time the picture capture starts fresh. That's an Android rule for every app (<a href="install.html#start-now">why</a>).</p>
     <ul>
-      <li><strong>Google TV and Android TV:</strong> allow <strong>Display over other apps</strong> for Spillglow. Then it can bring up "Start now" by itself when the TV wakes, so you only press one button.</li>
+      <li><strong>Google TV and Android TV:</strong> allow <strong>Display over other apps</strong> for Spillglow. Then it can bring up "Start now" by itself when the TV wakes, so you only press one button. If your TV doesn't show that setting, it works like Fire TV below.</li>
       <li><strong>Fire TV:</strong> there's no such setting on Fire TV. After the TV wakes, open Spillglow once and press <strong>Start sync</strong>.</li>
     </ul>
 
@@ -139,7 +139,8 @@
     <p>Free apps such as YouTube, games and most TV apps sync normally. The same goes for sound: protected apps don't let other apps hear them, so music sync stays quiet with them.</p>
 
     <h2 id="music">Music sync</h2>
-    <p>Music sync hears what the TV itself is playing and turns it into light. It never uses a microphone.</p>
+    <p>Music sync hears what the TV itself is playing and turns it into light. It never uses a microphone. It needs Android TV 10 or newer, or Fire OS 8.</p>
+    <p>The first time, Android asks whether Spillglow may "record audio". That's Android's name for the permission that lets an app hear the TV's own sound: allow it for music sync.</p>
     <ul>
       <li><strong>Pulse:</strong> a new colour on each beat, with a lift in brightness that eases off.</li>
       <li><strong>Flow:</strong> a slow drift of colour, with brightness following the loudness.</li>
