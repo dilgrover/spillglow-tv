@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  // TODO-LICENCE-URL: the licence service's base address, no trailing slash (e.g. https://licence.example.com).
-  var LICENCE_URL = "TODO-LICENCE-URL";
+  // The licence service (Cloudflare Worker), no trailing slash.
+  var LICENCE_URL = "https://spillglow-licence.spillglow-licence.workers.dev";
 
   // The TV's QR code adds ?device=<32 hex characters>. Anything else is ignored.
   function deviceFromQuery() {
