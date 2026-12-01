@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spillglow FAQ</title>
+  <meta name="description" content="Answers to common questions about Spillglow: devices, lights, protected apps, the free trial and the one-off unlock, and privacy.">
+  <meta name="theme-color" content="#120A20">
+  <link rel="icon" href="assets/orb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="lh" r="50%"><stop offset="0" stop-color="#E84FB5" stop-opacity=".55"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient><radialGradient id="lc" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFF4DE"/><stop offset=".28" stop-color="#FFB547"/><stop offset=".62" stop-color="#E84FB5"/><stop offset="1" stop-color="#8B5CF6"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lh)"/><circle cx="32" cy="32" r="18" fill="url(#lc)"/><path d="M18 44Q32 54 46 44" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>
+      Spillglow
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="faq.html" aria-current="page">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <p class="eyebrow">FAQ</p>
+    <h1>Questions and answers</h1>
+  </div>
+
+  <div class="wrap prose">
+    <h2>The basics</h2>
+    <details>
+      <summary>What does Spillglow do?</summary>
+      <p>It makes your smart lights follow your TV. In screen sync, each light takes its colour from its part of the picture. In music sync, the lights move with the beat of whatever the TV plays.</p>
+    </details>
+    <details>
+      <summary>Which TVs and streaming sticks does it run on?</summary>
+      <p>Google TV and Android TV 9 or newer (including Chromecast with Google TV, Google TV Streamer, NVIDIA Shield, Android TV smart TVs, boxes and projectors), and Fire TV on Fire OS 7 or Fire OS 8.</p>
+      <p>Some newer Fire TV sticks run Amazon's Vega OS. Those can't run Android apps, so they can't run Spillglow. Apple TV, Roku, LG webOS and Samsung Tizen aren't supported.</p>
+    </details>
+    <details>
+      <summary>Which lights work?</summary>
+      <p>Philips Hue (entertainment areas) and Home Assistant are ready. WLED, LIFX, Nanoleaf, WiZ, Govee and Yeelight are in beta. Lights Spillglow can't reach directly, such as Tapo, Kasa or Wyze, usually work through Home Assistant. See the <a href="guide.html#lights">guide</a>.</p>
+    </details>
+    <details>
+      <summary>Is Spillglow made by Philips or Signify?</summary>
+      <p>No. Spillglow is made by TechBee Digital Ltd. It works with Philips Hue, but it is not a Signify or Philips product.</p>
+    </details>
+    <details>
+      <summary>Why isn't it in the Google Play Store or Amazon Appstore?</summary>
+      <p>Not yet. For now you install it with the free Downloader app. The <a href="install.html">install guide</a> walks you through it.</p>
+    </details>
+    <details>
+      <summary>Is it safe to install an app from outside the store?</summary>
+      <p>Only install Spillglow from this website. Once it's installed, you can switch "unknown apps" back off for Downloader if you like.</p>
+    </details>
+
+    <h2>Watching</h2>
+    <details>
+      <summary>Why are my lights dark or glowing softly during Netflix?</summary>
+      <p>Netflix, Prime Video, Disney+ and other protected apps show as black to every app that reads the screen. No sync app can get round this. Spillglow shows a soft glow instead, and goes back to normal sync when you switch to something it can see.</p>
+    </details>
+    <details>
+      <summary>Does it work with my console or set-top box?</summary>
+      <p>Probably not if it's plugged into the TV's HDMI socket: TVs usually don't let apps see their HDMI inputs. Spillglow works with apps running on the TV or the streaming stick itself, such as YouTube, games, and most TV and music apps.</p>
+    </details>
+    <details>
+      <summary>Why does Android ask "Start now" each time?</summary>
+      <p>Android asks before any app can see the screen, and again after each restart or standby. Spillglow can't skip it. <a href="install.html#start-now">More about "Start now" and Start with TV</a>.</p>
+    </details>
+    <details>
+      <summary>Will it slow my TV down?</summary>
+      <p>Spillglow shrinks the picture to a tiny grid of colours on the TV's graphics chip, which is light work. On lower-powered sticks it reads the picture a little less often to keep things smooth.</p>
+    </details>
+    <details>
+      <summary>Will it work on my projector?</summary>
+      <p>Yes, on Google TV and Android TV projectors. Some projectors only give apps a shrunk picture in one corner. Spillglow asks for the full-size picture, so every light gets the right colour.</p>
+    </details>
+    <details>
+      <summary>Can I use Hue while my Hue Sync Box is running?</summary>
+      <p>A Hue Bridge streams one entertainment area at a time. While a Sync Box or another app is streaming, Spillglow falls back to slower normal updates. Turn the other sync off for full speed.</p>
+    </details>
+    <details>
+      <summary>How many Hue lights can I use?</summary>
+      <p>Up to 10 lights per entertainment area, which is Hue's own limit.</p>
+    </details>
+    <details>
+      <summary>Is the flashing safe?</summary>
+      <p>Spillglow limits how fast the lights change and smooths every change. Even so, flashing or changing light may trigger seizures in people with photosensitive epilepsy. If you or anyone watching has epilepsy or is sensitive to light, ask a doctor first, and stop if you feel unwell.</p>
+    </details>
+
+    <h2>Trial and unlock</h2>
+    <details>
+      <summary>How much does it cost?</summary>
+      <p>You get 5 days free with everything, starting from your first working sync. After that it's a one-off unlock (<span id="price">price coming soon</span>). No subscription.</p>
+    </details>
+    <details>
+      <summary>What happens when the trial ends?</summary>
+      <p>The app still opens and puts your lights back, then shows the unlock screen. Unlock to keep syncing.</p>
+    </details>
+    <details>
+      <summary>How do I unlock?</summary>
+      <p>On the TV's unlock screen, scan the QR code with your phone and pay on your phone. The TV unlocks a few seconds later. <a href="buy.html">More about unlocking</a>.</p>
+    </details>
+    <details>
+      <summary>Who handles my payment?</summary>
+      <p>Our shop, Lemon Squeezy. They take the card payment and handle VAT. We never see your card details.</p>
+    </details>
+    <details>
+      <summary>Does reinstalling restart the trial or lose my unlock?</summary>
+      <p>Neither. Your TV keeps the same anonymous ID when you reinstall, so the trial doesn't restart and your unlock stays. A factory reset gives the TV a new ID: use <a href="restore.html">Restore</a> with the email you bought with.</p>
+    </details>
+    <details>
+      <summary>I've got a new TV, or a second one. Do I pay again?</summary>
+      <p>On the new TV, open the unlock screen, choose Restore, and enter the email you bought with. One purchase unlocks one TV. On a new TV, Restore moves your unlock there and the old TV locks again (you can move it once every 30 days). For two TVs at the same time, buy an unlock on each.</p>
+    </details>
+    <details>
+      <summary>Does it need the internet?</summary>
+      <p>Syncing happens on your home network. The TV checks in with our licence service now and then for the trial and unlock. Once unlocked, Spillglow keeps working if the internet goes down.</p>
+    </details>
+
+    <h2>Privacy</h2>
+    <details>
+      <summary>Does Spillglow record my screen or listen to me?</summary>
+      <p>No. The picture and sound are turned into colours on the TV while you sync, then thrown away. Nothing is recorded or sent anywhere. Spillglow never uses a microphone.</p>
+    </details>
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>No. There are no accounts, no ads and no analytics. Read the <a href="privacy.html">privacy policy</a>.</p>
+    </details>
+
+    <p style="margin-top:32px">Another question? Email our support email (coming soon).</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="disclaimer">Spillglow is not a Signify or Philips product.</p>
+      <p>Works with Philips Hue. Philips Hue is a trademark of Signify. Other brand names belong to their owners and are used only to say what Spillglow works with.</p>
+      <p>&copy; 2026 TechBee Digital Ltd</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="install.html">Install</a><a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="buy.html">Unlock</a><a href="restore.html">Restore</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unlock Spillglow</title>
+  <meta name="description" content="Unlock Spillglow on your TV with a one-off payment from your phone.">
+  <meta name="theme-color" content="#120A20">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/orb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="lh" r="50%"><stop offset="0" stop-color="#E84FB5" stop-opacity=".55"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient><radialGradient id="lc" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFF4DE"/><stop offset=".28" stop-color="#FFB547"/><stop offset=".62" stop-color="#E84FB5"/><stop offset="1" stop-color="#8B5CF6"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lh)"/><circle cx="32" cy="32" r="18" fill="url(#lc)"/><path d="M18 44Q32 54 46 44" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>
+      Spillglow
+    </a>
+  </div>
+</header>
+
+<main id="main" class="phone">
+  <h1>Unlock Spillglow</h1>
+  <p class="lead">A one-off payment (<span id="price">price coming soon</span>) unlocks Spillglow on your TV for good. No subscription.</p>
+
+  <div class="card glow-magenta" id="device-found" hidden>
+    <p class="muted small" style="margin-bottom:4px">Unlocking this TV:</p>
+    <p class="code" id="device-id"></p>
+    <a class="btn block" href="#" aria-disabled="true" data-licence-path="/v1/buy">Continue to payment</a>
+    <p class="small muted" style="margin-top:12px">You'll pay on our shop, Lemon Squeezy, which handles your card and VAT. Keep the TV on the unlock screen: it unlocks a few seconds after you pay.</p>
+  </div>
+
+  <div class="card glow-amber" id="device-missing">
+    <h2 style="font-size:1.3rem">Start on your TV</h2>
+    <p>To unlock, we need to know which TV it's for. The easiest way:</p>
+    <ol>
+      <li>Open Spillglow on your TV.</li>
+      <li>Go to the unlock screen (it opens by itself when your trial ends).</li>
+      <li>Scan the QR code with your phone's camera.</li>
+    </ol>
+    <p class="small muted" style="margin-bottom:0">The QR code brings you back here with your TV's code filled in.</p>
+  </div>
+
+  <h2 style="font-size:1.2rem;margin-top:32px">Good to know</h2>
+  <ul class="small">
+    <li>Your trial gives you 5 days with everything, from your first working sync.</li>
+    <li>Reinstalling Spillglow keeps your unlock.</li>
+    <li>Bought already, and now on a new or reset TV? <a href="restore.html">Restore your unlock</a>.</li>
+    <li>We never see your card details. <a href="privacy.html">Privacy</a></li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="disclaimer">Spillglow is not a Signify or Philips product.</p>
+      <p>Works with Philips Hue. Philips Hue is a trademark of Signify.</p>
+      <p>&copy; 2026 TechBee Digital Ltd</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a><a href="faq.html">FAQ</a><a href="restore.html">Restore</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

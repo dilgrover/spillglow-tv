@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spillglow user guide</title>
+  <meta name="description" content="How to use Spillglow with Philips Hue, Home Assistant, WLED, LIFX, Nanoleaf, WiZ, Govee and Yeelight, plus light positions, Start with TV, music sync and troubleshooting.">
+  <meta name="theme-color" content="#120A20">
+  <link rel="icon" href="assets/orb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="lh" r="50%"><stop offset="0" stop-color="#E84FB5" stop-opacity=".55"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient><radialGradient id="lc" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#FFF4DE"/><stop offset=".28" stop-color="#FFB547"/><stop offset=".62" stop-color="#E84FB5"/><stop offset="1" stop-color="#8B5CF6"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#lh)"/><circle cx="32" cy="32" r="18" fill="url(#lc)"/><path d="M18 44Q32 54 46 44" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>
+      Spillglow
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="guide.html" aria-current="page">Guide</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <p class="eyebrow">User guide</p>
+    <h1>Getting the most from Spillglow</h1>
+    <p class="lead">Set up your lights, put them in the right places, and fix the odd hiccup.</p>
+    <div class="notice health" role="note">
+      <p><strong>Health and photosensitivity warning.</strong> Flashing or changing light may trigger seizures in people with photosensitive epilepsy. Spillglow limits the speed of light changes, but if you or anyone watching has epilepsy or is sensitive to light, ask a doctor before using it. Stop straight away if you feel unwell.</p>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#lights">Light systems</a></li>
+        <li><a href="#hue">Philips Hue</a></li>
+        <li><a href="#ha">Home Assistant</a></li>
+        <li><a href="#wled">WLED</a></li>
+        <li><a href="#lifx">LIFX</a></li>
+        <li><a href="#nanoleaf">Nanoleaf</a></li>
+        <li><a href="#wiz">WiZ</a></li>
+        <li><a href="#govee">Govee</a></li>
+        <li><a href="#yeelight">Yeelight</a></li>
+        <li><a href="#positions">Light positions</a></li>
+        <li><a href="#start-with-tv">Start with TV</a></li>
+        <li><a href="#protected">Protected apps</a></li>
+        <li><a href="#music">Music sync</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="lights">Light systems</h2>
+    <p>Spillglow talks to your lights directly over your home network. Your TV and your lights must be on the same network (not a guest network). Each system has a top speed, and Spillglow never sends faster than that:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Speed</th><th>Updates a second</th><th>Systems</th></tr></thead>
+        <tbody>
+          <tr><td>Real-time</td><td>Up to 50</td><td>Philips Hue (entertainment areas), WLED</td></tr>
+          <tr><td>Fast</td><td>Up to 20</td><td>LIFX, Nanoleaf</td></tr>
+          <tr><td>Smooth</td><td>Up to 10</td><td>WiZ, Govee, Yeelight</td></tr>
+          <tr><td>Ambient</td><td>About 2</td><td>Home Assistant</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span class="tag beta">Beta</span> means the system was built and tested against careful simulations but not yet on every real model. It should work; if it doesn't, please tell us.</p>
+    <p>Whatever you use, Spillglow saves how your lights looked before it starts and puts them back when you stop.</p>
+
+    <h3 id="hue">Philips Hue <span class="tag ready">Ready</span> <span class="tag speed">Real-time</span></h3>
+    <p>Works with Philips Hue through <strong>entertainment areas</strong>, the fast streaming mode built for syncing.</p>
+    <ul>
+      <li>You need a square Hue Bridge or a Hue Bridge Pro. The old round bridge can't stream.</li>
+      <li>Make an entertainment area in the Hue app first (look for <em>Entertainment areas</em> in its settings), and place the lights around your TV there. Spillglow uses those positions.</li>
+      <li>An entertainment area holds up to 10 lights.</li>
+      <li>A bridge streams one entertainment area at a time.</li>
+      <li>To connect, choose Philips Hue in Spillglow and press the button on top of the bridge when asked. If Spillglow can't find the bridge, you can type its address.</li>
+    </ul>
+    <p><strong>Got a Hue Sync Box or another sync app?</strong> While another device or app streams to your bridge, Spillglow can't stream to it. Spillglow then falls back to normal light commands: still smooth, but slower and not real-time. Turn the other sync off for the full speed.</p>
+    <p class="small muted">After a stream ends, Hue lights can ignore normal commands for a short while. Spillglow handles this so your lights go back to how they were.</p>
+
+    <h3 id="ha">Home Assistant <span class="tag ready">Ready</span> <span class="tag speed">Ambient</span></h3>
+    <p>Any light Home Assistant can colour, in any Home Assistant <strong>area</strong>, as a slow, gentle wash of colour. Great for lights Spillglow can't reach directly, such as Tapo, Kasa, Wyze or Matter lights.</p>
+    <ol>
+      <li>In Home Assistant, open your profile, then <strong>Security</strong>, and create a <strong>long-lived access token</strong>. Copy it.</li>
+      <li>In Spillglow, choose Home Assistant. Scan the QR code on the TV with your phone.</li>
+      <li>On the page that opens on your phone, enter your Home Assistant address and paste the token. Your phone sends it straight to the TV on your home network.</li>
+      <li>Pick an area.</li>
+    </ol>
+
+    <h3 id="wled">WLED <span class="tag beta">Beta</span> <span class="tag speed">Real-time</span></h3>
+    <p>LED strips running WLED are found on your network by themselves. Each controller is one zone. You tell Spillglow how the strip runs around the TV (which corner it starts in, and which way), and every LED blends smoothly between the colours of the picture.</p>
+
+    <h3 id="lifx">LIFX <span class="tag beta">Beta</span> <span class="tag speed">Fast</span></h3>
+    <p>LIFX bulbs, strips and beams on your Wi-Fi. Your LIFX groups show up as rooms. Strips and beams get a gradient along their length.</p>
+
+    <h3 id="nanoleaf">Nanoleaf <span class="tag beta">Beta</span> <span class="tag speed">Fast</span></h3>
+    <p>Shapes, Canvas and Lines. To pair, hold the power button on the controller until the lights flash, then choose it in Spillglow straight away. Each panel gets its colour from its own spot in your layout.</p>
+
+    <h3 id="wiz">WiZ <span class="tag beta">Beta</span> <span class="tag speed">Smooth</span></h3>
+    <p>In the WiZ app, turn on <strong>Allow local communication</strong> (in the app's settings). Then Spillglow finds your bulbs and groups them by your WiZ rooms.</p>
+
+    <h3 id="govee">Govee <span class="tag beta">Beta</span> <span class="tag speed">Smooth</span></h3>
+    <p>In the Govee Home app, open each device's settings and turn on <strong>LAN Control</strong>. Only Govee models that offer LAN Control can work.</p>
+
+    <h3 id="yeelight">Yeelight <span class="tag beta">Beta</span> <span class="tag speed">Smooth</span></h3>
+    <p>In the Yeelight app, turn on <strong>LAN Control</strong> for each bulb or strip.</p>
+
+    <h2 id="positions">Light positions</h2>
+    <p>Each light takes its colour from the part of the picture nearest to it, so Spillglow needs to know where your lights are.</p>
+    <ul>
+      <li><strong>Philips Hue:</strong> positions come from your entertainment area. Change them in the Hue app.</li>
+      <li><strong>Other systems:</strong> place your lights once per room. Spillglow makes a first guess from names like "Left lamp" or "Ceiling".</li>
+    </ul>
+    <h3>On the TV</h3>
+    <p>Pick a light (it glows white so you can tell which one it is), then pick its spot: left, right, top, bottom, a corner, behind the TV, or <em>whole room</em> (it follows the whole picture). The colour check then lights the left red, the top green, the right blue and the bottom white, so you can see at a glance if anything's in the wrong place.</p>
+    <h3>On your phone</h3>
+    <p>Scan the QR code on the placement screen. A page opens on your phone where you can drag each light to where it really is. The link works once and only on your home network: your phone talks straight to the TV.</p>
+
+    <h2 id="start-with-tv">Start with TV</h2>
+    <p>With <strong>Start with TV</strong> on, sync comes back when the TV wakes from standby or restarts. When the TV goes into standby, Spillglow first puts your lights back.</p>
+    <p>Android asks "Start now" again each time the picture capture starts fresh. That's an Android rule for every app (<a href="install.html#start-now">why</a>).</p>
+    <ul>
+      <li><strong>Google TV and Android TV:</strong> allow <strong>Display over other apps</strong> for Spillglow. Then it can bring up "Start now" by itself when the TV wakes, so you only press one button.</li>
+      <li><strong>Fire TV:</strong> there's no such setting on Fire TV. After the TV wakes, open Spillglow once and press <strong>Start sync</strong>.</li>
+    </ul>
+
+    <h2 id="protected">Protected apps (Netflix, Prime Video, Disney+)</h2>
+    <p>Netflix, Prime Video, Disney+ and other protected apps show as black to every app that reads the screen. That's Android's copy protection, and no sync app can get round it.</p>
+    <p>Instead of the room going dark, Spillglow notices the black picture and fades into a <strong>soft glow</strong>: slow, warm colours drifting around the room. When a picture it can see comes back, it fades back to normal sync. You can change this in Settings to keep the last colours, or just dim.</p>
+    <p>Free apps such as YouTube, games and most TV apps sync normally. The same goes for sound: protected apps don't let other apps hear them, so music sync stays quiet with them.</p>
+
+    <h2 id="music">Music sync</h2>
+    <p>Music sync hears what the TV itself is playing and turns it into light. It never uses a microphone.</p>
+    <ul>
+      <li><strong>Pulse:</strong> a new colour on each beat, with a lift in brightness that eases off.</li>
+      <li><strong>Flow:</strong> a slow drift of colour, with brightness following the loudness.</li>
+      <li>Bassy music leans warm, bright music leans cool. Slower light systems get longer, gentler pulses.</li>
+      <li>Beats are capped at three a second, and brightness changes are smoothed.</li>
+      <li>Some apps don't let other apps hear their sound. With those, the lights settle into a soft glow.</li>
+    </ul>
+
+    <h2 id="settings">Settings</h2>
+    <ul>
+      <li><strong>Style:</strong> Video (smoother) or Game (quicker).</li>
+      <li><strong>Brightness:</strong> 50% to 150%.</li>
+      <li><strong>Colour strength:</strong> from natural to vivid.</li>
+      <li><strong>Dark scenes:</strong> keep a soft glow when the picture is dark, or let the lights go nearly off.</li>
+      <li><strong>Protected apps:</strong> soft glow, keep the last colours, or dim.</li>
+      <li><strong>Music:</strong> Pulse or Flow, and how sensitive it is.</li>
+    </ul>
+    <p>Changes show straight away while you sync.</p>
+
+    <h2 id="trouble">Troubleshooting</h2>
+    <details>
+      <summary>Spillglow can't find my lights</summary>
+      <p>Check the TV and the lights are on the same Wi-Fi network, and not a guest network. Some routers block devices from talking to each other ("client isolation" or "AP isolation"): turn that off. For WiZ, Govee and Yeelight, turn on local or LAN control in their own app first. For Hue, you can type the bridge's address.</p>
+    </details>
+    <details>
+      <summary>The lights are black or Spillglow says the picture is black</summary>
+      <p>You're probably watching a protected app (Netflix, Prime Video, Disney+). No app can see that picture. Spillglow shows a soft glow instead.</p>
+      <p>If you're watching something plugged into the TV's HDMI socket (a games console or set-top box), apps usually can't see that picture either. Spillglow works with apps running on the TV or the streaming stick itself.</p>
+    </details>
+    <details>
+      <summary>Hue says it's busy, or the lights are slower than usual</summary>
+      <p>Another app or a Hue Sync Box is streaming to your bridge. Spillglow falls back to slower normal updates. Stop the other sync to get real-time speed back.</p>
+    </details>
+    <details>
+      <summary>My lights didn't go back to how they were</summary>
+      <p>Open Spillglow: it tries again on start. Hue lights can ignore commands for a short time after a stream ends, so give them a moment. If the Wi-Fi dropped when the TV went to standby, Spillglow retries when the TV wakes.</p>
+    </details>
+    <details>
+      <summary>Android asks "Start now" every time</summary>
+      <p>That's Android's rule for any app that reads the screen, and it can't be skipped. On Google TV, allowing "Display over other apps" lets Spillglow bring the question up for you when the TV wakes.</p>
+    </details>
+    <details>
+      <summary>Sync stopped by itself</summary>
+      <p>Sync stops when the TV goes to standby, when Android withdraws the "Start now" permission, or when no picture arrives for a while. Turn on <a href="#start-with-tv">Start with TV</a> to pick it back up.</p>
+    </details>
+    <details>
+      <summary>Music sync doesn't react</summary>
+      <p>Check the TV is playing sound and isn't muted. Some apps don't let other apps hear them, so try another app. Raise the sensitivity in Settings if beats are missed.</p>
+    </details>
+    <details>
+      <summary>The lights lag behind the picture</summary>
+      <p>Try the Game style. Slower light systems (Smooth and Ambient) can't change as often as Hue or WLED. On lower-powered sticks, Spillglow reads the picture a little less often to keep the TV smooth.</p>
+    </details>
+    <details>
+      <summary>Some lights get the wrong colours</summary>
+      <p>Run the colour check on the placement screen (left red, top green, right blue, bottom white) and move any light that's in the wrong spot. For Hue, fix positions in your entertainment area in the Hue app.</p>
+    </details>
+    <p>Still stuck? See the <a href="faq.html">FAQ</a> or email our support email (coming soon).</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="disclaimer">Spillglow is not a Signify or Philips product.</p>
+      <p>Works with Philips Hue. Philips Hue is a trademark of Signify. Other brand names belong to their owners and are used only to say what Spillglow works with.</p>
+      <p>&copy; 2026 TechBee Digital Ltd</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="install.html">Install</a><a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="buy.html">Unlock</a><a href="restore.html">Restore</a><a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
