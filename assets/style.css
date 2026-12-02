@@ -227,6 +227,15 @@ section { padding: 56px 0; }
 .steps > li strong:first-child { display: block; margin-bottom: 2px; }
 .steps > li p:last-child, .steps > li ul:last-child { margin-bottom: 0; }
 
+/* Screenshots from the TV */
+.shot { margin: 20px 0 28px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); background: var(--panel); }
+.shot figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+.steps > li .shot { margin: 12px 0 0; }
+.shots { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 20px 0 28px; }
+.shots .shot { margin: 0; }
+@media (min-width: 700px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+
 /* Tags */
 .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 999px; padding: 2px 10px; vertical-align: middle; }
 .tag.ready { color: #0B2A26; background: var(--teal); }
